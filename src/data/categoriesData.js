@@ -6,7 +6,7 @@ export const categories = [
     "name": "Circuits Intégrés",
     "slug": "circuits-integres",
     "count": 1518,
-    "image": "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Circuits Intégrés",
@@ -44,7 +44,7 @@ export const categories = [
     "name": "Transistors & MOSFET",
     "slug": "transistors",
     "count": 1265,
-    "image": "https://images.unsplash.com/photo-1555664424-778a1e5e1b48?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1608564697071-ddf911d81370?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Transistors Bipolaires",
@@ -105,7 +105,7 @@ export const categories = [
     "name": "Accessoires & Câbles",
     "slug": "accessoires-cables",
     "count": 810,
-    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1588783948922-5aa15e674084?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Famille 212",
@@ -411,7 +411,7 @@ export const categories = [
     "name": "Câbles & Connecteurs",
     "slug": "cables",
     "count": 283,
-    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1541484042-49da4504192d?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Fiches & Connecteurs",
@@ -439,7 +439,7 @@ export const categories = [
     "name": "Divers",
     "slug": "divers",
     "count": 277,
-    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1608564697071-ddf911d81370?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Famille 501",
@@ -452,7 +452,7 @@ export const categories = [
     "name": "Composants Électroniques",
     "slug": "composants",
     "count": 272,
-    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1597852074816-d933c7d2b988?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Famille 125",
@@ -535,7 +535,7 @@ export const categories = [
     "name": "Électroménager",
     "slug": "electromenager",
     "count": 256,
-    "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1584282502804-d50d684cb322?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Réfrigérateurs",
@@ -653,7 +653,7 @@ export const categories = [
     "name": "Accessoires",
     "slug": "accessoires",
     "count": 169,
-    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Télécommandes",
@@ -671,7 +671,7 @@ export const categories = [
     "name": "Mobilier & Confort",
     "slug": "mobilier",
     "count": 159,
-    "image": "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1505843490538-5133c6c7d0e1?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Famille 705",
@@ -778,7 +778,7 @@ export const categories = [
     "name": "Connecteurs & Embases",
     "slug": "connecteurs",
     "count": 61,
-    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1520694478166-daaaaaec74b4?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Famille 303",
@@ -851,7 +851,7 @@ export const categories = [
     "name": "Équipements",
     "slug": "equipements",
     "count": 40,
-    "image": "https://images.unsplash.com/photo-1588783948922-5aa15e674084?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Famille 404",
@@ -879,7 +879,7 @@ export const categories = [
     "name": "Outils & Soudure",
     "slug": "outils",
     "count": 22,
-    "image": "https://images.unsplash.com/photo-1588783948922-5aa15e674084?q=80&w=400&auto=format&fit=crop",
+    "image": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=400&auto=format&fit=crop",
     "subcategories": [
       {
         "name": "Outils & Soudure",
@@ -889,16 +889,3 @@ export const categories = [
     ]
   }
 ];
-
-export const getCategoryBySlug = (slug) => {
-    for (const cat of categories) {
-        if (cat.slug === slug) return cat;
-        const sub = cat.subcategories.find(s => s.slug === slug);
-        if (sub) return { ...sub, parentCategory: cat.name, parentSlug: cat.slug };
-    }
-    return null;
-};
-
-export const getParentCategories = () => categories;
-
-export default categories;
