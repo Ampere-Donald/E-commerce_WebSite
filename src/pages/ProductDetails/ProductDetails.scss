@@ -1,9 +1,13 @@
 @use '../../styles/variables' as *;
 
 .product-details-page {
-    padding-top: $spacing-3xl;
+    padding-top: 80px; // Compense le header fixe
     background-color: $color-background;
     min-height: 100vh;
+
+    @media (max-width: calc(#{$breakpoint-lg} - 1px)) {
+        padding-top: 102px; // header (64px) + nav strip (38px)
+    }
 }
 
 // ── Not Found ──────────────────────────────────────────────
@@ -132,11 +136,20 @@
 .product-details__thumbnails {
     display: flex;
     gap: $spacing-md;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: $spacing-xs;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 .product-details__thumb {
     width: 80px;
     height: 80px;
+    flex-shrink: 0;
     border-radius: $border-radius-md;
     border: 1px solid transparent;
     cursor: pointer;
@@ -145,6 +158,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
+    @media (max-width: $breakpoint-sm) {
+        width: 64px;
+        height: 64px;
+    }
 
     &--active {
         border-color: $color-primary;
@@ -239,6 +257,12 @@
     align-items: center;
     padding: $spacing-lg;
     gap: $spacing-lg;
+    flex-wrap: wrap;
+
+    @media (max-width: 400px) {
+        gap: $spacing-md;
+        padding: $spacing-md;
+    }
 }
 
 .product-details__price-retail,
@@ -301,6 +325,12 @@
     gap: $spacing-lg;
     margin-top: $spacing-xl;
     flex-wrap: wrap;
+
+    @media (max-width: $breakpoint-sm) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: $spacing-md;
+    }
 }
 
 .product-details__quantity {
@@ -347,15 +377,20 @@
     align-items: center;
     justify-content: center;
     gap: $spacing-sm;
-    background-color: $color-primary-dark; // Darker blue like the mockup
+    background-color: $color-primary-dark;
     color: $color-surface;
     font-weight: $font-weight-semibold;
     font-size: $font-size-md;
     border-radius: $border-radius-sm;
     transition: background-color $transition-fast, transform $transition-fast;
 
+    @media (max-width: $breakpoint-sm) {
+        min-width: unset;
+        width: 100%;
+    }
+
     &:hover {
-        background-color: #20249E; // Even darker blue
+        background-color: #20249E;
         transform: translateY(-1px);
         box-shadow: $shadow-md;
     }
@@ -371,6 +406,17 @@
     gap: $spacing-xl;
     border-bottom: 1px solid $color-border;
     margin-bottom: $spacing-2xl;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    @media (max-width: $breakpoint-sm) {
+        gap: $spacing-md;
+    }
 }
 
 .product-details__tab {
@@ -402,6 +448,11 @@
     border-radius: $border-radius-xl;
     padding: $spacing-2xl;
     box-shadow: $shadow-sm;
+
+    @media (max-width: $breakpoint-sm) {
+        padding: $spacing-lg $spacing-md;
+        border-radius: $border-radius-lg;
+    }
 }
 
 .product-details__specs-grid {

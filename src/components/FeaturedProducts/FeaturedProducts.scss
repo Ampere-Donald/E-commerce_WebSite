@@ -23,6 +23,11 @@
         grid-template-columns: 1fr;
     }
 
+    @media (max-width: $breakpoint-md) {
+        padding: $spacing-xl $spacing-lg;
+        border-radius: $border-radius-lg;
+    }
+
     &__left {
         display: flex;
         flex-direction: column;
@@ -66,6 +71,11 @@
         display: flex;
         align-items: center;
         gap: $spacing-sm;
+        flex-wrap: wrap;
+
+        @media (max-width: 400px) {
+            gap: $spacing-2xs;
+        }
 
         &-block {
             display: flex;
@@ -76,6 +86,11 @@
             padding: 0.8rem 1.2rem;
             border-radius: $border-radius-md;
             min-width: 70px;
+
+            @media (max-width: 400px) {
+                padding: 0.6rem 0.8rem;
+                min-width: 56px;
+            }
         }
 
         &-value {
@@ -83,6 +98,10 @@
             font-weight: $font-weight-bold;
             font-family: monospace;
             line-height: 1;
+
+            @media (max-width: 400px) {
+                font-size: 20px;
+            }
         }
 
         &-label {

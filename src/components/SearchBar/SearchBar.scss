@@ -6,6 +6,16 @@
     max-width: 400px;
     margin-right: $spacing-md;
 
+    @media (max-width: calc(#{$breakpoint-lg} - 1px)) {
+        max-width: 200px;
+        margin-right: $spacing-xs;
+    }
+
+    // On mobile: hide the full search bar – the drawer has its own search
+    @media (max-width: calc(#{$breakpoint-md} - 1px)) {
+        display: none;
+    }
+
     &__input-wrapper {
         position: relative;
         display: flex;
@@ -29,11 +39,6 @@
         font-size: $font-size-sm;
         color: $color-text;
         transition: all $transition-base;
-
-        @media (max-width: $breakpoint-md) {
-            max-width: 150px;
-            font-size: $font-size-xs;
-        }
 
         &:focus {
             background-color: $color-surface;

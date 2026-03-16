@@ -2,6 +2,7 @@ import HeroBanner from '../../components/HeroBanner/HeroBanner';
 import Features from '../../components/Features/Features';
 import CategoryGrid from '../../components/CategoryGrid/CategoryGrid';
 import FeaturedProducts from '../../components/FeaturedProducts/FeaturedProducts';
+import Newsletter from '../../components/Newsletter/Newsletter';
 import Footer from '../../components/Footer/Footer';
 import './Home.scss';
 
@@ -37,6 +38,7 @@ const Home = () => {
             <CategoryGrid />
             <div className="home-page__divider"></div>
             <FeaturedProducts />
+            <Newsletter />
             <Footer />
         </div>
     );

@@ -48,6 +48,13 @@
             margin-right: $spacing-xs;
             color: $color-primary; // Indigo dark blue logo icon
         }
+
+        &-image {
+            height: 36px;
+            width: auto;
+            border-radius: 4px;
+            object-fit: contain;
+        }
     }
 
     &__description {

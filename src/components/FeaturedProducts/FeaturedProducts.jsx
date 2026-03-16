@@ -13,10 +13,19 @@ const flashDealProducts = [products[1], products[30]].map((p, index) => ({
     badge: index === 1 ? '-33%' : '',
 }));
 
+// Belles images premium pour palier au quota de génération
+const premiumImages = [
+    '/images/hero_1.png',
+    '/images/hero_2.png',
+    '/images/hero_3.png',
+    '/images/hero_4.png',
+];
+
 // Grab some real products for Best Sellers (Indices 31, 32, 10, 40)
 const bestSellers = [products[31], products[32], products[10], products[40]].map((p, index) => ({
     ...p,
     id: `bs${index}`,
+    image: premiumImages[index] || p.image // Override image with premium one
 }));
 
 // ── Countdown Hook ─────────────────────────────────────────

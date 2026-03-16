@@ -1,162 +1,296 @@
-import { useState } from 'react';
-import { Building2, Trophy, Award, Phone, MapPin } from 'lucide-react';
+import { Cpu, Wrench, Shield, Home, Award, Zap, Users, Quote, MapPin, Camera, PlayCircle } from 'lucide-react';
 import Footer from '../../components/Footer/Footer';
 import './About.scss';
 
 const About = () => {
-    const [formData, setFormData] = useState({
-        firstName: '', lastName: '', email: '', message: ''
-    });
-
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        alert('Message envoyé ! Nous reviendrons vers vous rapidement.');
-        setFormData({ firstName: '', lastName: '', email: '', message: '' });
-    };
-
     return (
         <div className="about-page">
             {/* ── Hero Section ────────────────────────────── */}
             <section className="about-hero">
-                <div className="about-hero__content container">
-                    <div className="about-hero__text">
-                        <span className="about-hero__tag">OUR STORY</span>
-                        <h1>About <strong>NEWOTEG SARL</strong></h1>
-                        <p>
-                            Founded with a vision for excellence, NEWOTEG SARL
-                            has been at the forefront of technology distribution,
-                            creating an industry for greater experience. We specialize in
-                            operational excellence and value-driven partnerships.
-                        </p>
-                        <p>
-                            Our mission is to deliver high-quality services that
-                            empower our clients and partners to achieve sustained growth in
-                            the industry through technology and human-centric
-                            expertise.
-                        </p>
-                    </div>
-                    <div className="about-hero__image">
-                        <img src="/images/about-hero.png" alt="About NEWOTEG" />
-                    </div>
-                </div>
-            </section>
-
-            {/* ── Milestones ─────────────────────────────── */}
-            <section className="about-milestones container">
-                <div className="milestone-card">
-                    <div className="milestone-card__icon">
-                        <Building2 size={24} />
-                    </div>
-                    <h3 className="milestone-card__year">2016</h3>
-                    <p className="milestone-card__desc">Founded with a small team of passionate engineers in Douala.</p>
-                </div>
-                <div className="milestone-card">
-                    <div className="milestone-card__icon">
-                        <Trophy size={24} />
-                    </div>
-                    <h3 className="milestone-card__year">2019</h3>
-                    <p className="milestone-card__desc">Opened new Phone, Tablets offices to help larger European markets.</p>
-                </div>
-                <div className="milestone-card">
-                    <div className="milestone-card__icon">
-                        <Award size={24} />
-                    </div>
-                    <h3 className="milestone-card__year">2023</h3>
-                    <p className="milestone-card__desc">Internationally Certified as a Top Information Service Provider.</p>
-                </div>
-            </section>
-
-            {/* ── Paris Image ────────────────────────────── */}
-            <section className="about-image-banner">
-                <img src="/images/paris-skyline.png" alt="Paris Skyline" />
-            </section>
-
-            {/* ── Contact Section ─────────────────────────── */}
-            <section className="about-contact container">
-                <h2 className="about-contact__title">Get in Touch</h2>
-                <p className="about-contact__subtitle">
-                    Have questions about us or our product? Our team is ready to assist you. Fill the details below to
-                    reach out to us.
-                </p>
-
-                <div className="about-contact__grid">
-                    <form className="about-contact__form" onSubmit={handleSubmit}>
-                        <div className="about-contact__row">
-                            <div className="form-group">
-                                <label>First Name</label>
-                                <input type="text" name="firstName" value={formData.firstName} onChange={handleChange} placeholder="First Name" required />
-                            </div>
-                            <div className="form-group">
-                                <label>Last Name</label>
-                                <input type="text" name="lastName" value={formData.lastName} onChange={handleChange} placeholder="Last Name" required />
-                            </div>
-                        </div>
-                        <div className="form-group">
-                            <label>Email Address</label>
-                            <input type="email" name="email" value={formData.email} onChange={handleChange} placeholder="you@email.com" required />
-                        </div>
-                        <div className="form-group">
-                            <label>Message</label>
-                            <textarea name="message" rows="5" value={formData.message} onChange={handleChange} placeholder="Write your message..." required />
-                        </div>
-                        <button type="submit" className="about-contact__submit">Send Message</button>
-                    </form>
-
-                    <div className="about-contact__info">
-                        <div className="info-card">
-                            <Phone size={20} />
-                            <div>
-                                <h4>Phone</h4>
-                                <p>+1 (0) 01 XX YY ZZ</p>
-                            </div>
-                        </div>
-                        <div className="info-card">
-                            <MapPin size={20} />
-                            <div>
-                                <h4>Headquarters</h4>
-                                <p>Douala Deido, 211XX Akwa,<br />France</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ── Legal Section ───────────────────────────── */}
-            <section className="about-legal container">
-                <h2 className="about-legal__title">Legal Information</h2>
-                <div className="about-legal__tabs">
-                    <span className="about-legal__tab about-legal__tab--active">Terms of Service</span>
-                    <span className="about-legal__tab">Privacy Policy</span>
-                </div>
-
-                <div className="about-legal__content">
-                    <h3>1. Terms and Conditions</h3>
+                <div className="container about-hero__content">
+                    <span className="about-hero__tag">INNOVATION & EXPERTISE</span>
+                    <h1>Bienvenue chez <strong>NEWOTEG</strong> : Votre expert en composants électroniques et équipements techniques.</h1>
                     <p>
-                        By accessing the services provided by NEWOTEG SARL, you agree to be bound by these Terms. Our services are
-                        provided based on the applicable laws and regulations. We reserve the right to modify these terms at any time.
-                        Continued use of our platform(s) constitutes acceptance of any additional terms or modifications.
+                        Votre partenaire de confiance pour l'innovation technique au Cameroun, alliant précision et performance depuis plus de 10 ans.
                     </p>
+                    <div className="about-hero__actions">
+                        <button className="btn btn--primary">Découvrir nos produits &rarr;</button>
+                        <button className="btn btn--white">Nos Services</button>
+                    </div>
+                </div>
+            </section>
 
-                    <h3>2. Return & Refund Policy</h3>
+            {/* ── Expertise ─────────────────────────────── */}
+            <section className="about-expertise container">
+                <div className="about-expertise__text">
+                    <h2>Une expertise bâtie depuis 2011</h2>
                     <p>
-                        Device cancellations must be requested in writing at least 48 days prior to the first billing cycle. Refunds for digital
-                        services are processed as credits to your account balance and are non-transferable.
+                        Fondée le 26 septembre 2011, NEW WORLD TECHNOLOGY GROUP, plus connue sous le nom de <strong>NEWOTEG</strong> SARL, est une entreprise camerounaise basée à Douala.
                     </p>
-                    <ul>
-                        <li>Items must arrive within 7 days of purchase date for eligible return(s).</li>
-                        <li>Refunds exclude delivery charges.</li>
-                        <li>Be advised: for incomplete consulting hours or custom software deployments there are no refunds.</li>
-                    </ul>
+                    <p>
+                        Forte de plus d'une décennie d'expérience technique, notre société a su évoluer pour répondre aux besoins grandissants en matériel de précision. Notre parcours est marqué par une recherche constante de qualité et de satisfaction client.
+                    </p>
+                    <p>
+                        Aujourd'hui, nous mettons notre expertise au service des professionnels et des particuliers en vous proposant le meilleur de l'équipement technique mondial, directement accessible sur le marché local.
+                    </p>
+                </div>
+                <div className="about-expertise__image">
+                    <img src="/images/about_expertise.png" alt="Ingénieurs NEWOTEG" />
+                </div>
+            </section>
 
-                    <h3>3. Data Privacy</h3>
-                    <p>
-                        As part of NEWOTEG SARL, we comply with GDPR and international data protection guidelines.
-                        Rest well with your data is in safe hands.
-                    </p>
+            {/* ── Offres ─────────────────────────── */}
+            <section className="about-offers bg-light">
+                <div className="container">
+                    <div className="section-header">
+                        <h2>Ce que nous offrons</h2>
+                        <p>UNE GAMME COMPLÈTE DE SOLUTIONS TECHNIQUES POUR PARTICULIERS ET PROFESSIONNELS.</p>
+                    </div>
+
+                    <div className="offers-grid">
+                        <div className="offer-card">
+                            <div className="offer-card__icon">
+                                <Cpu size={24} />
+                            </div>
+                            <h3>Composants Électroniques</h3>
+                            <p>L'assise indispensable des spécialistes et créateurs : modules de commande, circuits intégrés, diodes, transistors et plus encore.</p>
+                        </div>
+                        <div className="offer-card">
+                            <div className="offer-card__icon">
+                                <Wrench size={24} />
+                            </div>
+                            <h3>Outillage Technique</h3>
+                            <p>Des outils de test aux appareils de mesure, professionnels et amateurs exigent des instruments performants de précision.</p>
+                        </div>
+                        <div className="offer-card">
+                            <div className="offer-card__icon">
+                                <Shield size={24} />
+                            </div>
+                            <h3>Sécurité</h3>
+                            <p>Votre sérénité est notre priorité : systèmes de vidéosurveillance, alarmes et solutions de contrôle d'accès pour un environnement sûr et protégé.</p>
+                        </div>
+                        <div className="offer-card">
+                            <div className="offer-card__icon">
+                                <Home size={24} />
+                            </div>
+                            <h3>Équipement Maison</h3>
+                            <p>Des luminaires LED aux accessoires domotiques, nos solutions intelligentes et durables transforment votre confort au quotidien.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Valeurs ───────────────────────────── */}
+            <section className="about-values container">
+                <div className="section-header">
+                    <h2>Nos Valeurs</h2>
+                </div>
+
+                <div className="values-grid">
+                    <div className="value-card">
+                        <div className="value-card__icon-wrap">
+                            <div className="value-card__icon">
+                                <Award size={20} />
+                            </div>
+                        </div>
+                        <h3>Qualité</h3>
+                        <p>NOUS SÉLECTIONNONS RIGOUREUSEMENT CHACUN DE NOS PRODUITS POUR VOUS GARANTIR LA DURABILITÉ ET LA PERFORMANCE DE VOS CHOIX SUR LE LONG TERME.</p>
+                    </div>
+                    <div className="value-card">
+                        <div className="value-card__icon-wrap">
+                            <div className="value-card__icon">
+                                <Zap size={20} />
+                            </div>
+                        </div>
+                        <h3>Innovation</h3>
+                        <p>À LA POINTE DE LA TECHNOLOGIE MODERNE, NOUS INTÉGRONS CONSTAMMENT LES DERNIÈRES AVANCÉES MONDIALES POUR ANTICIPER LES BESOINS DE NOTRE MARCHÉ.</p>
+                    </div>
+                    <div className="value-card">
+                        <div className="value-card__icon-wrap">
+                            <div className="value-card__icon">
+                                <Users size={20} />
+                            </div>
+                        </div>
+                        <h3>Proximité</h3>
+                        <p>BASÉS À DOUALA, NOUS OFFRONS UN SERVICE CLIENT RÉACTIF ET PERSONNALISÉ POUR ACCOMPAGNER CHAQUE PROFESSIONNEL OU PARTICULIER DANS SA RÉGION.</p>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Équipe ───────────────────────────── */}
+            <section className="about-team bg-light">
+                <div className="container">
+                    <div className="section-header text-left">
+                        <h2>L'équipe dirigeante</h2>
+                        <p>L'ADN DE NEWOTEG repose sur l'expertise de ses fondateurs, dévoués à vous fournir les meilleurs équipements techniques du marché.</p>
+                    </div>
+
+                    <div className="team-grid">
+                        <div className="team-card">
+                            <div className="team-card__image">
+                                <img src="/images/img-equipe/1.png" alt="Jude Fogueng" onError={(e) => { e.target.src = 'https://ui-avatars.com/api/?name=Jude+Fogueng&background=random'; }} />
+                            </div>
+                            <h3>Jude Fogueng</h3>
+                            <span className="team-card__role">Gérant Statutaire</span>
+                        </div>
+                        <div className="team-card">
+                            <div className="team-card__image">
+                                <img src="/images/img-equipe/2.png" alt="Gaye Doris" onError={(e) => { e.target.src = 'https://ui-avatars.com/api/?name=Gaye+Doris&background=random'; }} />
+                            </div>
+                            <h3>Gaye Doris</h3>
+                            <span className="team-card__role">Responsable de Caisse</span>
+                        </div>
+                        <div className="team-card">
+                            <div className="team-card__image">
+                                <img src="/images/img-equipe/3.png" alt="Fogueng Noubissi Kely Rachel" onError={(e) => { e.target.src = 'https://ui-avatars.com/api/?name=Fogueng+Noubissi+Kely+Rachel&background=random'; }} />
+                            </div>
+                            <h3 style={{ fontSize: '0.95rem' }}>Fogueng Noubissi Kely Rachel</h3>
+                            <span className="team-card__role">Responsable des Systèmes Logiciels</span>
+                        </div>
+                        <div className="team-card">
+                            <div className="team-card__image">
+                                <img src="/images/img-equipe/4.png" alt="Directeur Général" onError={(e) => { e.target.src = 'https://ui-avatars.com/api/?name=Directeur+Général&background=random'; }} />
+                            </div>
+                            <h3>Directeur Général</h3>
+                            <span className="team-card__role">Direction</span>
+                        </div>
+                        <div className="team-card">
+                            <div className="team-card__image">
+                                <img src="/images/img-equipe/5.png" alt="Comptable" onError={(e) => { e.target.src = 'https://ui-avatars.com/api/?name=Comptable&background=random'; }} />
+                            </div>
+                            <h3>Comptable</h3>
+                            <span className="team-card__role">Comptabilité</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Galerie Médias ─────────────────────────── */}
+            <section className="about-gallery bg-light">
+                <div className="container">
+                    <div className="section-header">
+                        <h2>Notre Entreprise en Images</h2>
+                        <p>Découvrez nos installations, nos produits et notre équipe en action chez NEWOTEG.</p>
+                        <div className="header-divider"></div>
+                    </div>
+
+                    <div className="gallery-grid">
+                        {/* Placeholder 1 */}
+                        <div className="gallery-item">
+                            <div className="gallery-item__overlay">
+                                <Camera size={40} />
+                                <span>Voir l'image</span>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Nos locaux" />
+                        </div>
+                        {/* Placeholder 2: Video */}
+                        <div className="gallery-item gallery-item--video">
+                            <div className="gallery-item__overlay">
+                                <PlayCircle size={48} />
+                                <span>Lancer la vidéo</span>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Présentation" />
+                        </div>
+                        {/* Placeholder 3 */}
+                        <div className="gallery-item">
+                            <div className="gallery-item__overlay">
+                                <Camera size={40} />
+                                <span>Voir l'image</span>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1544725121-be3bf52e2dc8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Matériel technique" />
+                        </div>
+                        {/* Placeholder 4 */}
+                        <div className="gallery-item">
+                            <div className="gallery-item__overlay">
+                                <Camera size={40} />
+                                <span>Voir l'image</span>
+                            </div>
+                            <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Équipements" />
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Localisation & Contact ──────────────────── */}
+            <section className="about-location">
+                <div className="container">
+                    <div className="location-wrapper">
+                        <div className="location-info">
+                            <h2>Nous trouver</h2>
+                            <p className="location-subtitle">Venez nous rendre visite dans nos locaux situés en plein cœur de Douala.</p>
+
+                            <div className="location-card">
+                                <div className="location-card__icon">
+                                    <MapPin size={28} />
+                                </div>
+                                <div className="location-card__content">
+                                    <h3>Siège Principal</h3>
+                                    <p>Camp Yabassi, Douala - Cameroun</p>
+                                    <span>Ouvert du Lundi au Samedi : 8h00 - 18h00</span>
+                                </div>
+                            </div>
+
+                            <button className="btn btn--primary mt-4">Nous Contacter &rarr;</button>
+                        </div>
+
+                        <div className="location-map">
+                            {/* Google Maps iFrame for Camp Yabassi Douala */}
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15919.22723709735!2d9.70428585!3d4.05389!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1061128540c4974f%3A0x6bbaaaaae875df6a!2sCamp%20Yabassi%2C%20Douala%2C%20Cameroun!5e0!3m2!1sfr!2sfr!4v1689360000000!5m2!1sfr!2sfr"
+                                width="100%"
+                                height="100%"
+                                style={{ border: 0 }}
+                                allowFullScreen=""
+                                loading="lazy"
+                                referrerPolicy="no-referrer-when-downgrade"
+                                title="Carte Camp Yabassi NEWOTEG"
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Témoignages ───────────────────────────── */}
+            <section className="about-testimonials">
+                <div className="container">
+                    <div className="section-header">
+                        <h2>Ce que disent nos clients</h2>
+                        <p>Découvrez les retours de nos clients professionnels et particuliers sur nos produits et services.</p>
+                        <div className="header-divider"></div>
+                    </div>
+
+                    <div className="testimonials-grid">
+                        <div className="testimonial-card">
+                            <Quote className="quote-icon" size={32} />
+                            <p className="testimonial-card__text">
+                                "L'excellence des composants techniques est bien au rendez-vous. NEWOTEG s'est devenu mon fournisseur principal pour tous mes projets de maintenance industrielle."
+                            </p>
+                            <div className="testimonial-card__author">
+                                <strong>Jean-Marc Teguo</strong>
+                                <span>Responsable Maintenance</span>
+                            </div>
+                        </div>
+                        <div className="testimonial-card">
+                            <Quote className="quote-icon" size={32} />
+                            <p className="testimonial-card__text">
+                                "Le matériel de soudure est d'une précision incroyable. On sent que NEWOTEG sélectionne uniquement des produits de qualité professionnelle."
+                            </p>
+                            <div className="testimonial-card__author">
+                                <strong>Samuel Etiko</strong>
+                                <span>Électricien Indépendant</span>
+                            </div>
+                        </div>
+                        <div className="testimonial-card">
+                            <Quote className="quote-icon" size={32} />
+                            <p className="testimonial-card__text">
+                                "Service client exceptionnel. Ils m'ont conseillé sur le meilleur système de vidéosurveillance pour mon commerce. Je recommande vivement !"
+                            </p>
+                            <div className="testimonial-card__author">
+                                <strong>Marie-Louise Ngo</strong>
+                                <span>Gérante de Magasin</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 

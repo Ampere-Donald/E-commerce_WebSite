@@ -9,7 +9,7 @@ import './Checkout.scss';
 const Checkout = () => {
     const { cartItems: cart, updateQuantity, removeFromCart: remove } = useCart();
     const [shipping, setShipping] = useState('standard');
-    const [payment, setPayment] = useState('om');
+    const [payment, setPayment] = useState('card');
 
     const subtotal = cart.reduce((acc, item) => acc + item.retailPrice * item.quantity, 0);
     const shippingCost = shipping === 'standard' ? 5000 : 0;
@@ -143,39 +143,37 @@ const Checkout = () => {
                                 <h2 className="checkout__section-title">Payment Method</h2>
                                 <div className="checkout__payment-options">
                                     <div
-                                        className={`checkout__option-box ${payment === 'om' ? 'checkout__option-box--active' : ''}`}
-                                        onClick={() => setPayment('om')}
+                                        className={`checkout__option-box ${payment === 'card' ? 'checkout__option-box--active' : ''}`}
+                                        onClick={() => setPayment('card')}
                                     >
-                                        <div className="checkout__payment-logo checkout__payment-logo--om">OM</div>
+                                        <div className="checkout__payment-logo checkout__payment-logo--card">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /></svg>
+                                        </div>
                                         <div className="checkout__payment-info">
-                                            <h4>Orange Money</h4>
-                                            <p>Direct mobile payment</p>
+                                            <h4>Credit / Debit Card</h4>
+                                            <p>Secure online payment</p>
                                         </div>
                                         <div className="checkout__payment-radio">
-                                            {payment === 'om' ? <span className="radio-inner" /> : null}
-                                        </div>
-                                    </div>
-
-                                    <div
-                                        className={`checkout__option-box ${payment === 'momo' ? 'checkout__option-box--active' : ''}`}
-                                        onClick={() => setPayment('momo')}
-                                    >
-                                        <div className="checkout__payment-logo checkout__payment-logo--momo">MTN</div>
-                                        <div className="checkout__payment-info">
-                                            <h4>MTN Mobile Money</h4>
-                                            <p>Direct mobile payment</p>
-                                        </div>
-                                        <div className="checkout__payment-radio">
-                                            {payment === 'momo' ? <span className="radio-inner" /> : null}
+                                            {payment === 'card' ? <span className="radio-inner" /> : null}
                                         </div>
                                     </div>
                                 </div>
 
                                 <div className="checkout__form-group" style={{ marginTop: '1.5rem' }}>
-                                    <label>Payment Number</label>
-                                    <input type="tel" placeholder="+237 6xx xxx xxx" />
+                                    <label>Card Number</label>
+                                    <input type="text" placeholder="0000 0000 0000 0000" />
                                 </div>
-                                <div className="checkout__secure-note">
+                                <div className="checkout__card-details-grid">
+                                    <div className="checkout__form-group">
+                                        <label>Expiry Date</label>
+                                        <input type="text" placeholder="MM/YY" />
+                                    </div>
+                                    <div className="checkout__form-group">
+                                        <label>CVC</label>
+                                        <input type="text" placeholder="123" />
+                                    </div>
+                                </div>
+                                <div className="checkout__secure-note" style={{ marginTop: '1.5rem' }}>
                                     <Lock size={12} />
                                     Your transaction is secured by SSL encryption
                                 </div>
@@ -212,8 +210,9 @@ const Checkout = () => {
                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
                                 </button>
                                 <div className="checkout__summary-trusted">
-                                    <span style={{ color: '#F97316', fontStyle: 'italic', fontWeight: 'bold' }}>Orange <span style={{ color: '#737373' }}>Money</span></span>
-                                    <span style={{ color: '#D4D4D4', fontWeight: 'bold' }}>MTN <span style={{ color: '#737373' }}>MoMo</span></span>
+                                    <span style={{ color: '#475569', fontSize: '13px', display: 'flex', alignItems: 'center', gap: '6px', justifyContent: 'center' }}>
+                                        <Lock size={14} /> Secure encrypted checkout
+                                    </span>
                                 </div>
                             </section>
                         </div>
