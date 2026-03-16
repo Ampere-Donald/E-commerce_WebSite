@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { SlidersHorizontal, X, ChevronLeft, ChevronRight, Search } from 'lucide-react';
 import products from '../../data/productsData';
 import { categories } from '../../data/categoriesData';
@@ -164,6 +165,10 @@ const Catalogue = () => {
 
     return (
         <div className="catalogue-page">
+            <Helmet>
+                <title>{activeCategoryName ? `${activeCategoryName} — Catalogue NEWOTEG` : 'Catalogue — Équipements & Composants | NEWOTEG SARL'}</title>
+                <meta name="description" content={activeCategoryName ? `Découvrez nos produits ${activeCategoryName} chez NEWOTEG SARL. Prix compétitifs, qualité industrielle, livraison au Cameroun.` : 'Parcourez notre catalogue complet d\'équipements électroniques et composants industriels. Plus de 10 000 références disponibles chez NEWOTEG SARL.'} />
+            </Helmet>
             {/* ── Page Header ───────────────────────────────── */}
             <div className="catalogue-page__header">
                 <div className="container">

@@ -36,8 +36,8 @@ const Footer = () => {
                         <ul className="footer__list">
                             <li><Link to="/about" className="footer__link">About Us</Link></li>
                             <li><Link to="/shipping" className="footer__link">Shipping Info</Link></li>
-                            <li><Link to="/terms" className="footer__link">Terms of Service</Link></li>
-                            <li><Link to="/privacy" className="footer__link">Privacy Policy</Link></li>
+                            <li><Link to="/terms" className="footer__link">Conditions d'utilisation</Link></li>
+                            <li><Link to="/privacy" className="footer__link">Politique de confidentialité</Link></li>
                         </ul>
                     </div>
 

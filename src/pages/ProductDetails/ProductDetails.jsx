@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { ChevronRight, ShoppingCart, CheckCircle2, Truck, FileText, Package, Plus, Minus, ShieldCheck, Box } from 'lucide-react';
 import products, { formatFCFA, getProductByCode } from '../../data/productsData';
 import { useCart } from '../../context/CartContext';
@@ -43,6 +44,10 @@ const ProductDetails = () => {
 
     return (
         <div className="product-details-page">
+            <Helmet>
+                <title>{`${product.model} — ${product.categoryName} | NEWOTEG SARL`}</title>
+                <meta name="description" content={`Achetez ${product.model} (${product.categoryName}) chez NEWOTEG SARL. Prix détail: ${formatFCFA(product.retailPrice)}. Qualité industrielle, livraison au Cameroun.`} />
+            </Helmet>
             {/* ── Breadcrumb ──────────────────────────────── */}
             <div className="product-details__breadcrumb-bar">
                 <div className="container">

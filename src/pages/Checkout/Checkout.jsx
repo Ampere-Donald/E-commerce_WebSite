@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Trash2, Plus, Minus, CheckCircle2, Circle, Lock, ShieldCheck, ShoppingCart } from 'lucide-react';
 import { formatFCFA } from '../../data/productsData';
 import { useCart } from '../../context/CartContext';
@@ -17,6 +18,11 @@ const Checkout = () => {
 
     return (
         <div className="checkout-page">
+            <Helmet>
+                <title>Panier & Paiement — NEWOTEG SARL</title>
+                <meta name="description" content="Finalisez votre commande chez NEWOTEG SARL. Paiement sécurisé et livraison rapide au Cameroun." />
+                <meta name="robots" content="noindex, nofollow" />
+            </Helmet>
             {/* Steps Header */}
             <div className="checkout__steps-container">
                 <div className="container">

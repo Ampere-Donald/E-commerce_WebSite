@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Cpu, Wrench, Shield, Home, Award, Zap, Users, Quote, MapPin, Camera, PlayCircle, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Footer from '../../components/Footer/Footer';
@@ -12,6 +13,10 @@ const About = () => {
 
     return (
         <div className="about-page">
+            <Helmet>
+                <title>À Propos de NEWOTEG — Notre Histoire et Notre Équipe | NEWOTEG SARL</title>
+                <meta name="description" content="Découvrez l'histoire de NEWOTEG SARL, de X Electronics à l'excellence technologique. Notre équipe, nos valeurs et nos points de vente à Douala, Cameroun." />
+            </Helmet>
             {/* ── Hero Section ────────────────────────────── */}
             <section className="about-hero">
                 <div className="container about-hero__content">

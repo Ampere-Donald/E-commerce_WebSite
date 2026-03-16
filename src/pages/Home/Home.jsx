@@ -1,3 +1,4 @@
+import { Helmet } from 'react-helmet-async';
 import HeroBanner from '../../components/HeroBanner/HeroBanner';
 import Features from '../../components/Features/Features';
 import CategoryGrid from '../../components/CategoryGrid/CategoryGrid';
@@ -32,6 +33,10 @@ const PartnerBrands = () => {
 const Home = () => {
     return (
         <div className="home-page">
+            <Helmet>
+                <title>NEWOTEG SARL — Équipements Électroniques & Composants Industriels à Douala</title>
+                <meta name="description" content="Découvrez notre catalogue d'équipements électroniques, composants industriels et matériel technique. Importation directe d'Europe, Chine et Canada. Livraison au Cameroun et en Afrique Centrale." />
+            </Helmet>
             <HeroBanner />
             <PartnerBrands />
             <Features />
