@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Phone, Mail, MessageCircle, MapPin } from 'lucide-react';
 import './Footer.scss';
 
 const Footer = () => {
@@ -54,6 +55,29 @@ const Footer = () => {
                                 Subscribe
                             </button>
                         </form>
+                    </div>
+
+                    {/* Contact Column */}
+                    <div className="footer__col footer__contact">
+                        <h3 className="footer__title">Contact</h3>
+                        <ul className="footer__list footer__contact-list">
+                            <li className="footer__contact-item">
+                                <Phone size={16} strokeWidth={1.5} />
+                                <span>+237 699 966 160 / 670 478 228</span>
+                            </li>
+                            <li className="footer__contact-item">
+                                <MessageCircle size={16} strokeWidth={1.5} />
+                                <span>WhatsApp: 699 966 160</span>
+                            </li>
+                            <li className="footer__contact-item">
+                                <Mail size={16} strokeWidth={1.5} />
+                                <span>newoteg.com</span>
+                            </li>
+                            <li className="footer__contact-item">
+                                <MapPin size={16} strokeWidth={1.5} />
+                                <span>Akwa, Rue Foch, Douala</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
