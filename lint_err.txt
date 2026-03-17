@@ -1,0 +1,6 @@
+
+> newoteg-ecommerce-frontend@0.0.0 lint
+> eslint .
+
+^CTerminer le programme de commandes (O/N)ÿ? Terminer le programme de commandes (O/N)ÿ? 
+^C

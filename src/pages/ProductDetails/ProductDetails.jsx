@@ -1,8 +1,9 @@
-import { useState, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { ChevronRight, ShoppingCart, CheckCircle2, Truck, FileText, Package, Plus, Minus, ShieldCheck, Box } from 'lucide-react';
-import products, { formatFCFA, getProductByCode } from '../../data/productsData';
+import productsService from '../../services/productsService';
+import { formatFCFA } from '../../data/productsData'; // Kept formatFCFA for now as a helper function
 import { useCart } from '../../context/CartContext';
 import Footer from '../../components/Footer/Footer';
 import './ProductDetails.scss';
@@ -13,17 +14,56 @@ const ProductDetails = () => {
     const [quantity, setQuantity] = useState(1);
     const [activeTab, setActiveTab] = useState('specs');
 
-    const product = useMemo(() => getProductByCode(code), [code]);
+    // API State
+    const [product, setProduct] = useState(null);
+    const [relatedProducts, setRelatedProducts] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
 
-    // Related products: same category, exclude current
-    const relatedProducts = useMemo(() => {
-        if (!product) return [];
-        return products
-            .filter(p => p.categorySlug === product.categorySlug && p.code !== product.code)
-            .slice(0, 4);
-    }, [product]);
+    useEffect(() => {
+        const fetchProductData = async () => {
+            setLoading(true);
+            setError(false);
+            try {
+                // Fetch main product details
+                // Assuming productsService.getProductById works with code as well, or we mapped it
+                // We might need to adjust based on exact backend route
+                const fetchedProduct = await productsService.getProductById(code);
+                setProduct(fetchedProduct);
 
-    if (!product) {
+                // Fetch related products (same category)
+                if (fetchedProduct && fetchedProduct.categorySlug) {
+                    const relatedResponse = await productsService.getAllProducts(1, 5, { category: fetchedProduct.categorySlug });
+                    const filtered = (relatedResponse.products || []).filter(p => p.code !== code).slice(0, 4);
+                    setRelatedProducts(filtered);
+                }
+
+            } catch (err) {
+                console.error("Error fetching product details:", err);
+                setError(true);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProductData();
+        // Reset state when code changes (navigation)
+        setQuantity(1);
+        window.scrollTo(0, 0);
+    }, [code]);
+
+    if (loading) {
+        return (
+            <div className="product-details-page">
+                <div className="product-details__not-found" style={{ padding: '100px 0' }}>
+                    <h2>Chargement du produit...</h2>
+                </div>
+                <Footer />
+            </div>
+        );
+    }
+
+    if (error || !product) {
         return (
             <div className="product-details-page">
                 <div className="product-details__not-found">

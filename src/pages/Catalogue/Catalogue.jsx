@@ -2,7 +2,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { SlidersHorizontal, X, ChevronLeft, ChevronRight, Search } from 'lucide-react';
-import products from '../../data/productsData';
+import productsService from '../../services/productsService';
 import { categories } from '../../data/categoriesData';
 import Footer from '../../components/Footer/Footer';
 import Sidebar from '../../components/Sidebar/Sidebar';
@@ -24,6 +24,12 @@ const Catalogue = () => {
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [priceRange, setPriceRange] = useState([0, 500000]);
 
+    // API Data State
+    const [products, setProducts] = useState([]);
+    const [totalPages, setTotalPages] = useState(1);
+    const [totalProducts, setTotalProducts] = useState(0);
+    const [loading, setLoading] = useState(true);
+
     // Sync URL params
     useEffect(() => {
         const params = {};
@@ -35,63 +41,65 @@ const Catalogue = () => {
         setSearchParams(params, { replace: true });
     }, [searchQuery, selectedCategory, selectedSubCategory, sortBy, currentPage, setSearchParams]);
 
-    // ── Filtering & Sorting ────────────────────────────────
-    const filteredProducts = useMemo(() => {
-        let result = [...products];
+    // ── Data Fetching ────────────────────────────────
+    useEffect(() => {
+        const fetchProducts = async () => {
+            setLoading(true);
+            try {
+                // Determine the category parameter to send
+                let categoryFilter = '';
+                if (selectedSubCategory) {
+                    categoryFilter = selectedSubCategory;
+                } else if (selectedCategory) {
+                    // The backend could handle parent categories, but for now send the parent slug
+                    categoryFilter = selectedCategory;
+                }
 
-        // Search filter
-        if (searchQuery.trim()) {
-            const q = searchQuery.toLowerCase().trim();
-            result = result.filter(p =>
-                p.model.toLowerCase().includes(q) ||
-                p.code.includes(q) ||
-                p.categoryName.toLowerCase().includes(q)
-            );
-        }
+                // Parse sort string
+                let sortParam = '';
+                let orderParam = '';
+                if (sortBy) {
+                    const parts = sortBy.split('-');
+                    if (parts.length === 2) {
+                        sortParam = parts[0] === 'name' ? 'model' : parts[0]; // Map 'name' to 'model' if necessary, adjust as per backend
+                        orderParam = parts[1];
+                    }
+                }
 
-        // Category filter
-        if (selectedSubCategory) {
-            result = result.filter(p => p.categorySlug === selectedSubCategory);
-        } else if (selectedCategory) {
-            const cat = categories.find(c => c.slug === selectedCategory);
-            if (cat) {
-                const subSlugs = cat.subcategories.map(s => s.slug);
-                result = result.filter(p => subSlugs.includes(p.categorySlug) || p.parentCategory === cat.name);
+                const filters = {
+                    search: searchQuery || undefined,
+                    category: categoryFilter || undefined,
+                    minPrice: priceRange[0] > 0 ? priceRange[0] : undefined,
+                    maxPrice: priceRange[1] < 500000 ? priceRange[1] : undefined,
+                    sort: sortParam || undefined,
+                    order: orderParam || undefined,
+                };
+
+                const response = await productsService.getAllProducts(currentPage, ITEMS_PER_PAGE, filters);
+
+                setProducts(response.products || []);
+                setTotalPages(response.pagination?.totalPages || 1);
+                setTotalProducts(response.pagination?.totalItems || 0);
+
+            } catch (error) {
+                console.error("Failed to fetch catalogue products:", error);
+                // Fallback for empty state on error
+                setProducts([]);
+                setTotalProducts(0);
+                setTotalPages(1);
+            } finally {
+                setLoading(false);
             }
-        }
+        };
 
-        // Price filter
-        result = result.filter(p =>
-            p.retailPrice >= priceRange[0] && p.retailPrice <= priceRange[1]
-        );
+        // Added a slight debounce behavior for typing search manually could be added here, 
+        // but for now fetch immediately on deps change
+        const timeoutId = setTimeout(() => {
+            fetchProducts();
+        }, 300);
 
-        // Sorting
-        switch (sortBy) {
-            case 'name-asc':
-                result.sort((a, b) => a.model.localeCompare(b.model));
-                break;
-            case 'name-desc':
-                result.sort((a, b) => b.model.localeCompare(a.model));
-                break;
-            case 'price-asc':
-                result.sort((a, b) => a.retailPrice - b.retailPrice);
-                break;
-            case 'price-desc':
-                result.sort((a, b) => b.retailPrice - a.retailPrice);
-                break;
-            default:
-                break;
-        }
-
-        return result;
-    }, [searchQuery, selectedCategory, selectedSubCategory, sortBy, priceRange]);
-
-    // ── Pagination ─────────────────────────────────────────
-    const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
-    const paginatedProducts = useMemo(() => {
-        const start = (currentPage - 1) * ITEMS_PER_PAGE;
-        return filteredProducts.slice(start, start + ITEMS_PER_PAGE);
-    }, [filteredProducts, currentPage]);
+        return () => clearTimeout(timeoutId);
+    }, [searchQuery, selectedCategory, selectedSubCategory, sortBy, priceRange, currentPage]);
 
     // Reset page when filters change
     useEffect(() => {
@@ -189,7 +197,7 @@ const Catalogue = () => {
                                 {activeCategoryName || 'Catalogue'}
                             </h1>
                             <p className="catalogue-page__count">
-                                {filteredProducts.length.toLocaleString('fr-FR')} produit{filteredProducts.length > 1 ? 's' : ''} trouvé{filteredProducts.length > 1 ? 's' : ''}
+                                {totalProducts.toLocaleString('fr-FR')} produit{totalProducts > 1 ? 's' : ''} trouvé{totalProducts > 1 ? 's' : ''}
                             </p>
                         </div>
                         <button
@@ -252,10 +260,14 @@ const Catalogue = () => {
                             </div>
                         </div>
 
-                        {/* Product Grid */}
-                        {paginatedProducts.length > 0 ? (
+                        {/* Loading / Error / Product Grid States */}
+                        {loading ? (
+                            <div className="catalogue-empty" style={{ marginTop: '4rem' }}>
+                                <h3>Chargement du catalogue...</h3>
+                            </div>
+                        ) : products.length > 0 ? (
                             <div className="catalogue-grid">
-                                {paginatedProducts.map((product) => (
+                                {products.map((product) => (
                                     <ProductCard key={product.code} product={product} />
                                 ))}
                             </div>

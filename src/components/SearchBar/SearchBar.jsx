@@ -18,13 +18,13 @@ const SearchBar = () => {
     const [isOpen, setIsOpen] = useState(false);
 
     useEffect(() => {
-        if (!searchQuery.trim()) {
-            setResults([]);
-            setIsOpen(false);
-            return;
-        }
-
         const handler = setTimeout(() => {
+            if (!searchQuery.trim()) {
+                setResults([]);
+                setIsOpen(false);
+                return;
+            }
+
             const filtered = MOCK_DATA.filter((item) =>
                 item.toLowerCase().includes(searchQuery.toLowerCase())
             );

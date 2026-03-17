@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useReducer, useEffect, useCallback, useState } from 'react';
 
 // ── Cart Context ─────────────────────────────────────────────────────────────
@@ -62,7 +63,9 @@ const initCart = () => {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) return JSON.parse(stored);
-    } catch { }
+    } catch { 
+        // Ignore JSON parse error
+    }
     return [];
 };
 

@@ -1,17 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Zap } from 'lucide-react';
-import products, { formatFCFA } from '../../data/productsData';
+import productsService from '../../services/productsService';
+import { formatFCFA } from '../../data/productsData'; // Keep formatFCFA helper for now
 import { useCart } from '../../context/CartContext';
 import { Link } from 'react-router-dom';
 import './FeaturedProducts.scss';
-
-// Grab some real products for Flash Deal (Indices 1 et 30)
-const flashDealProducts = [products[1], products[30]].map((p, index) => ({
-    ...p,
-    id: `fd${index}`,
-    price: p.wholesalePrice,
-    badge: index === 1 ? '-33%' : '',
-}));
 
 // Belles images premium pour palier au quota de génération
 const premiumImages = [
@@ -20,13 +13,6 @@ const premiumImages = [
     '/images/hero_3.png',
     '/images/hero_4.png',
 ];
-
-// Grab some real products for Best Sellers (Indices 31, 32, 10, 40)
-const bestSellers = [products[31], products[32], products[10], products[40]].map((p, index) => ({
-    ...p,
-    id: `bs${index}`,
-    image: premiumImages[index] || p.image // Override image with premium one
-}));
 
 // ── Countdown Hook ─────────────────────────────────────────
 const useCountdown = (hours = 2, minutes = 14, seconds = 56) => {
@@ -52,14 +38,55 @@ const useCountdown = (hours = 2, minutes = 14, seconds = 56) => {
 const FeaturedProducts = () => {
     const countdown = useCountdown(47, 59, 56);
     const { addToCart } = useCart();
+    
+    // States for API data
+    const [flashDealProducts, setFlashDealProducts] = useState([]);
+    const [bestSellers, setBestSellers] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchProducts = async () => {
+            try {
+                // Fetch first page of products to simulate featured ones
+                const response = await productsService.getAllProducts(1, 10);
+                const products = response.products || [];
+                
+                if (products.length >= 2) {
+                    setFlashDealProducts([
+                        { ...products[0], id: 'fd0', price: products[0].wholesalePrice, badge: '' },
+                        { ...products[1], id: 'fd1', price: products[1].wholesalePrice, badge: '-33%' }
+                    ]);
+                }
+                
+                if (products.length >= 6) {
+                    setBestSellers(products.slice(2, 6).map((p, index) => ({
+                        ...p,
+                        id: `bs${index}`,
+                        image: premiumImages[index] || p.image
+                    })));
+                }
+            } catch (error) {
+                console.error("Failed to fetch featured products:", error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProducts();
+    }, []);
 
     const pad = (n) => String(n).padStart(2, '0');
+
+    if (loading) {
+        return <div className="section-margin container" style={{textAlign: 'center', padding: '50px 0'}}>Chargement des offres...</div>;
+    }
 
     return (
         <section className="promo-catalogue">
             <div className="container">
 
                 {/* ━━ Flash Deal Banner B2B ━━━━━━━━━━━━━━━━━━━━ */}
+                {flashDealProducts.length > 0 && (
                 <div className="flash-deal-b2b">
                     <div className="flash-deal-b2b__left">
                         <span className="flash-deal-b2b__badge">
@@ -129,8 +156,10 @@ const FeaturedProducts = () => {
                         ))}
                     </div>
                 </div>
+                )}
 
                 {/* ━━ Best Sellers Grid ━━━━━━━━━━━━━━━━━━━━━━━ */}
+                {bestSellers.length > 0 && (
                 <div className="bestsellers section-margin">
                     <div className="bestsellers__header">
                         <h2 className="bestsellers__title">Composants les Plus Demandés</h2>
@@ -174,6 +203,7 @@ const FeaturedProducts = () => {
                         ))}
                     </div>
                 </div>
+                )}
 
             </div>
         </section>

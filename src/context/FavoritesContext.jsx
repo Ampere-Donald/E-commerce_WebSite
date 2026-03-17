@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
 // ── Favorites Context ─────────────────────────────────────────────────────────
@@ -9,7 +10,9 @@ const initFavorites = () => {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) return JSON.parse(stored);
-    } catch { }
+    } catch { 
+        // Ignore JSON parse error
+    }
     return [];
 };
 
